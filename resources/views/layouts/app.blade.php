@@ -91,5 +91,16 @@
                 {{ $slot }}
             </main>
         </div>
+        <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+        @if(session('message'))
+        <script>
+            Swal.fire({
+                icon: '{{ session('alert-type') }}',
+                title: 'Berhasil',
+                text: '{{ session('message') }}',
+                showConfirmButton: true
+            });
+        </script>
+        @endif
     </body>
 </html>

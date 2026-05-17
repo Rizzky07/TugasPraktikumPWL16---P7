@@ -12,6 +12,7 @@ class Book extends Model
         'year',
         'publisher',
         'city',
+        'quantity',
         'cover',
         'bookshelf_id',
     ];

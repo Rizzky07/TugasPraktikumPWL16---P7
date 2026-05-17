@@ -11,11 +11,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-         Schema::table('users', function (Blueprint $table) {
-            $table->renameColumn('id', 'npm');
-            $table->string('username')->after('npm');
-           
-        });
+        //
     }
 
     /**
@@ -23,8 +19,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::table('table_users', function (Blueprint $table) {
-            //
-        });
+        //
     }
 };

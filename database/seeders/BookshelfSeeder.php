@@ -2,8 +2,6 @@
 
 namespace Database\Seeders;
 
-use DB;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB as FacadesDB;
 
@@ -16,11 +14,9 @@ class BookshelfSeeder extends Seeder
     {
         FacadesDB::table('bookshelf')->insert([
             [
-                'id' => 1,
                 'code' => 'A1',
                 'name' => 'Programming'
             ]
-           
         ]);
     }
 }

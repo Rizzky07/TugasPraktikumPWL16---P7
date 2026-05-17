@@ -21,6 +21,7 @@ class BookSeeder extends Seeder
                 'year' => 2026,
                 'publisher' => 'Informatika Press',
                 'city' => 'Cianjur',
+                'quantity' => 10,
                 'bookshelf_id' => 1,
             ]
         ]);

@@ -46,16 +46,39 @@
                         <td>{{ $book->quantity }}</td>
                         <td>{{ $book->bookshelf->code }}-{{ $book->bookshelf->name }}</td>
                         <td><x-primary-button tag="a" href="{{ route('books.edit', $book->id) }}">Edit</x-primary-button>
-                            <form action="{{ route('books.destroy', $book->id) }}" method="post" class="inline-block"
-                                onsubmit="return confirm('apakah anda yakin?');">
-                                @csrf
-                                @method('DELETE')
-                                <x-danger-button type="submit">Hapus</x-danger-button>
-                            </form>
+                            <form id="delete-form-{{ $book->id }}"
+                            action="{{ route('books.destroy', $book->id) }}"
+                            method="POST"
+                            class="inline-block">
+
+                            @csrf
+                            @method('DELETE')
+
+                            <x-danger-button type="button"
+                                onclick="confirmDelete({{ $book->id }})">
+                                Hapus
+                            </x-danger-button>
+                        </form>
                         </td>
                     </tr>
                 @endforeach
             </x-table>
         </div>
     </div>
+    <script>
+    function confirmDelete(id) {
+        Swal.fire({
+            title: 'Yakin?',
+            text: "Data akan dihapus permanen!",
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonText: 'Ya, hapus!',
+            cancelButtonText: 'Batal'
+        }).then((result) => {
+            if (result.isConfirmed) {
+                document.getElementById('delete-form-' + id).submit();
+            }
+        })
+    }
+    </script>
 </x-app-layout>
